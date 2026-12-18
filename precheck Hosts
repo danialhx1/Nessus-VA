@@ -1,0 +1,47 @@
+# Check Win 
+## rdp IP:port
+## username:passwd
+### domain.local\username:passwd
+
+##Get-Date; Get-NetConnectionProfile;  net localgroup administrators;Get-NetFirewallProfile | Select-Object Name, Enabled ; Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System";Get-Service -Name RemoteRegistry | Select-Object Name, Status, StartType; Get-NetFirewallProfile | Select-Object Name, Enabled; Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" -Name LocalAccountTokenFilterPolicy
+
+### Get-Date; 
+Get-NetConnectionProfile;  
+net localgroup administrators;
+Get-NetFirewallProfile | Select-Object Name, Enabled; 
+Get-Service -Name RemoteRegistry | Select-Object Name, Status, StartType; 
+Get-NetFirewallProfile | Select-Object Name, Enabled; 
+Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System";
+Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" -Name LocalAccountTokenFilterPolicy
+
+##LocalAccountTokenFilterPolicy :0 to :1
+### reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v LocalAccountTokenFilterPolicy /t REG_DWORD /d 0 /f
+##LocalAccountTokenFilterPolicy :1 to :NULL
+### reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v LocalAccountTokenFilterPolicy /f
+
+# remote registry
+## services.msc
+## default automatic/manual
+### start rr service
+## roll back
+### default auto/manual
+#### stop rr service
+
+# firewall softening
+## public network : OFF
+## rollback fwall hardening
+### public network ON
+## inbound rules
+### printer (smbin) private, public or ALL
+#### rollback (smbin) disabled ALL
+
+##
+# Check Lin
+## ssh -p <PORT> username@IP
+## su
+### sudo su
+### whoami
+
+AD
+/etc/hosts
+IP domain.name
