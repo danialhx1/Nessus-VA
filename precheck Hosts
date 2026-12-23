@@ -45,3 +45,35 @@ Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies
 AD
 /etc/hosts
 IP domain.name
+
+WIN
+Get-NetConnectionProfile
+Get-Date
+net localgroup administrators
+
+reg query \\IP\hklm
+Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"
+reg add "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v LocalAccountTokenFilterPolicy /t REG_DWORD /d 1 /f
+reg delete "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" /v LocalAccountTokenFilterPolicy /f
+Remote Registry. Automatic> Start> apply> OK
+Remote Registry. manual> Stop> apply> OK, Get-Service -Name RemoteRegistry | Select-Object Name, Status, StartType
+Public Network OFF
+Public Network ON, Get-NetFirewallProfile | Select-Object Name, Enabled
+sc \\x1 query LanmanServer
+inbound rule> printer smbin enabled
+inbound rule> printer smbin disabled
+Get-Service LanmanServer,RpcSs,RpcEptMapper,DcomLaunch
+net use * /delete /y
+net use \\target\ipc$ /user:
+net use \\target ip\admin$ /user:
+net share
+Get-ItemProperty -Path "HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System"
+"reg add ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v AutoShareServer /t REG_DWORD /d 1 /f
+ reg add ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v AutoShareWks /t REG_DWORD /d 1 /f"
+"reg delete ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v AutoShareWks /t REG_DWORD /d 1 /f
+ reg delete ""HKLM\SYSTEM\CurrentControlSet\Services\LanmanServer\Parameters"" /v AutoShareServer /t REG_DWORD /d 1 /f"
+Set-SmbServerConfiguration -EnableSMB2Protocol $true -Force
+sysdm.cpl > Remote > Allow connections only from computers running Remote Desktop with Network Level Authentication (tick) 21/12/26
+sysdm.cpl > Remote > Allow connections only from computers running Remote Desktop with Network Level Authentication (tick) 21/12/26
+wmi, async,dcom,wmi-in, default disabled
+walkback wmi 3 enabled
