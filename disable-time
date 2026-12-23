@@ -1,0 +1,21 @@
+chmod +x disable-time-sync.sh
+./disable-time-sync.sh
+
+time
+
+sudo timedatectl set-ntp false
+sudo systemctl status systemd-timesyncd
+sudo systemctl stop systemd-timesyncd
+sudo systemctl disable systemd-timesyncd
+sudo systemctl status chrony
+sudo systemctl stop chrony
+sudo systemctl disable chrony
+sudo vmware-toolbox-cmd timesync status
+sudo vmware-toolbox-cmd timesync disable
+
+
+#vmware tools
+edit > options> disable sync
+timedatectl status
+
+sudo timedatectl set-time "20xx-xx-xx 5:51:00"
